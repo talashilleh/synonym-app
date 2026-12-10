@@ -12,4 +12,5 @@ INSERT INTO words (word, synonym) VALUES
 ('small', 'little'),
 ('begin', 'start'),
 ('easy', 'simple'),
-('cold', 'chilly');
+('cold', 'chilly'),
+('hot', 'warm');
