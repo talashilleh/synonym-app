@@ -7,15 +7,27 @@ $stmt = $conn->prepare("SELECT synonym FROM words WHERE word = ?");
 $stmt->bind_param("s", $word);
 $stmt->execute();
 $result = $stmt->get_result();
-
-if ($result->num_rows === 0) {
-    echo "<p>No synonym found for " . htmlspecialchars($word) . "</p>";
-} else {
-    echo "<h2>Synonyms of " . htmlspecialchars($word) . "</h2><ul>";
-    while ($row = $result->fetch_assoc()) {
-        echo "<li>" . htmlspecialchars($row['synonym']) . "</li>";
-    }
-    echo "</ul>";
-}
-
-echo '<a href="index.html">Back</a>';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synonym Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+    <?php if ($result->num_rows > 0): ?>
+        <h1><?= htmlspecialchars($word) ?></h1>
+        <?php while ($row = $result->fetch_assoc()): ?>
+            <p><?= htmlspecialchars($row['synonym']) ?></p>
+        <?php endwhile; ?>
+    <?php else: ?>
+        <h1>Not found</h1>
+        <p>No synonym for this word yet. Try another one.</p>
+    <?php endif; ?>
+    <a href="index.html" class="back">Back</a>
+</div>
+</body>
+</html>
