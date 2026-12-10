@@ -1,0 +1,24 @@
+services:
+  db:
+    restart: unless-stopped
+    build: ./database
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: synonyms_db
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      retries: 20
+  web:
+    restart: unless-stopped
+    build: .
+    ports:
+      - "8085:80"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: synonyms_db
+    depends_on:
+      db:
+        condition: service_healthy
